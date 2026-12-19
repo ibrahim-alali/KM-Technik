@@ -1,0 +1,39 @@
+# الاعتماديات
+/node_modules
+
+# Next.js
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# متغيرات البيئة (ملف المثال مسموح)
+.env*
+!.env.example
+
+# Vercel
+.vercel
+
+# السجلات
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# نظام التشغيل
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# المحررات
+.vscode/
+.idea/
+*.swp
+*~
+
+# ملفات مؤقتة
+*.tmp
+*.bak

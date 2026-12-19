@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KM TECHNIK — مركز ميكانيك وصيانة وغسيل السيارات | سوريا - دمشق</title>
+<meta name="description" content="مركز KM TECHNIK في سوريا - دمشق: ميكانيك سيارات ديزل وبنزين، دوزان ميزان، صيانة سيارات، غيار زيت، غسيل وتلميع سيارات، وزينة سيارات." />
+<meta name="theme-color" content="#059669" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: { DEFAULT: '#059669', dark: '#047857', darker: '#065F46', light: '#D1FAE5', wash: '#ECFDF5' },
+          accent:  { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5', wash: '#ECFDF5' },
+          canvas:  '#F9FAFB',
+          ink:     { DEFAULT: '#111827', soft: '#374151', mute: '#6B7280', faint: '#9CA3AF' },
+          line:    '#E5E7EB'
+        },
+        fontFamily: {
+          sans: ['Tajawal', 'Inter', 'system-ui', 'sans-serif'],
+          num:  ['Inter', 'Tajawal', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          card:  '0 1px 3px rgba(17,24,39,.05), 0 8px 24px -12px rgba(17,24,39,.12)',
+          lift:  '0 14px 34px -10px rgba(17,24,39,.18)',
+          glow:  '0 10px 30px -10px rgba(5,150,105,.45)'
+        },
+        keyframes: {
+          floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+          pulseSoft: { '0%,100%': { opacity: 1 }, '50%': { opacity: .45 } },
+          rise: { '0%': { opacity: 0, transform: 'translateY(18px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } }
+        },
+        animation: {
+          floaty: 'floaty 5s ease-in-out infinite',
+          pulseSoft: 'pulseSoft 1.6s ease-in-out infinite',
+          rise: 'rise .6s cubic-bezier(.16,1,.3,1) both'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  .num { font-family: 'Inter', 'Tajawal', sans-serif; font-feature-settings: 'tnum'; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: #F3F4F6; }
+  .no-bar::-webkit-scrollbar { display: none; }
+  .no-bar { -ms-overflow-style: none; scrollbar-width: none; }
+  :focus-visible { outline: 3px solid #059669; outline-offset: 2px; border-radius: 6px; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .grain { background-image: radial-gradient(#05966914 1px, transparent 1px); background-size: 18px 18px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+
+<body class="bg-canvas text-ink font-sans antialiased">
+
+<!-- ══════════════ شريط الإعلان العلوي ══════════════ -->
+<div class="bg-ink text-white text-[13px]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-center gap-2 text-center">
+    <span class="inline-flex h-1.5 w-1.5 rounded-full bg-primary animate-pulseSoft"></span>
+    <span class="truncate">مركز <strong class="font-bold">KM TECHNIK</strong> في <strong class="font-bold">سوريا - دمشق</strong> — ميكانيك ديزل وبنزين، دوزان ميزان، غيار زيت، غسيل وتلميع، وزينة سيارات</span>
+  </div>
+</div>
+
+<!-- ══════════════ شريط التنقّل ══════════════ -->
+<header id="nav" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line transition-shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="h-[72px] flex items-center gap-4">
+
+      <!-- الشعار -->
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="images/logo.jpg" alt="شعار KM TECHNIK" class="h-11 w-11 rounded-xl object-cover border border-line bg-ink" />
+        <span class="leading-tight">
+          <span class="block text-[19px] font-extrabold tracking-tight text-ink">KM TECHNIK</span>
+          <span class="block text-[11px] text-primary font-bold">سوريا - دمشق</span>
+        </span>
+      </a>
+
+      <!-- الموقع الثابت -->
+      <div class="hidden lg:flex items-center mr-2">
+        <div class="h-11 px-4 rounded-xl bg-primary-wash border border-primary-light text-primary-darker text-sm font-bold inline-flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+          <span>سوريا - دمشق</span>
+        </div>
+      </div>
+
+      <!-- الروابط -->
+      <nav class="hidden md:flex items-center gap-1 text-[15px] font-medium mr-auto">
+        <a href="#services" class="px-3 py-2 rounded-lg text-ink-soft hover:text-primary hover:bg-primary-wash transition">الخدمات</a>
+        <a href="#how" class="px-3 py-2 rounded-lg text-ink-soft hover:text-primary hover:bg-primary-wash transition">آلية العمل</a>
+        <a href="#impact" class="px-3 py-2 rounded-lg text-ink-soft hover:text-primary hover:bg-primary-wash transition">إنجازاتنا</a>
+        <a href="#location" class="px-3 py-2 rounded-lg text-ink-soft hover:text-primary hover:bg-primary-wash transition">الموقع والتواصل</a>
+      </nav>
+
+      <!-- زر أساسي -->
+      <div class="hidden md:flex items-center gap-2.5 shrink-0">
+        <a href="#services" class="h-11 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[15px] font-bold inline-flex items-center gap-2 shadow-glow active:scale-95 transition">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          استعرض الخدمات
+        </a>
+      </div>
+
+      <!-- زر الموبايل -->
+      <button id="menuBtn" aria-label="القائمة" aria-expanded="false"
+              class="md:hidden mr-auto h-11 w-11 rounded-xl border border-line grid place-items-center hover:bg-canvas transition">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- قائمة الموبايل -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-white">
+    <div class="px-4 py-4 space-y-1">
+      <div class="mb-3 h-11 px-3.5 rounded-xl bg-primary-wash border border-primary-light text-primary-darker text-sm font-bold flex items-center gap-2">
+        <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+        <span>سوريا - دمشق</span>
+      </div>
+      <a href="#services" class="block px-3 py-3 rounded-lg font-medium hover:bg-primary-wash hover:text-primary transition">الخدمات</a>
+      <a href="#how" class="block px-3 py-3 rounded-lg font-medium hover:bg-primary-wash hover:text-primary transition">آلية العمل</a>
+      <a href="#impact" class="block px-3 py-3 rounded-lg font-medium hover:bg-primary-wash hover:text-primary transition">إنجازاتنا</a>
+      <a href="#location" class="block px-3 py-3 rounded-lg font-medium hover:bg-primary-wash hover:text-primary transition">الموقع والتواصل</a>
+      <div class="pt-3">
+        <a href="#services" class="h-12 rounded-xl bg-primary text-white font-bold grid place-items-center">استعرض الخدمات</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════ الواجهة الرئيسية ══════════════ -->
+<section class="relative overflow-hidden bg-white grain">
+  <div class="absolute -top-24 -left-32 h-[28rem] w-[28rem] rounded-full bg-primary-light blur-3xl opacity-50 pointer-events-none"></div>
+  <div class="absolute -bottom-32 -right-24 h-[24rem] w-[24rem] rounded-full bg-primary-light blur-3xl opacity-35 pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+      <!-- النص -->
+      <div class="lg:col-span-6 animate-rise">
+        <span class="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-primary-wash border border-primary-light text-primary-darker text-[13px] font-bold">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          سوريا - دمشق · مركز KM TECHNIK
+        </span>
+
+        <h1 class="mt-5 text-[34px] sm:text-5xl lg:text-[54px] leading-[1.15] font-extrabold tracking-tight">
+          عناية متكاملة لسيارتك
+          <span class="relative inline-block">
+            <span class="relative z-10 text-primary">بدقة وهندسة</span>
+            <span class="absolute inset-x-0 bottom-1 h-3 bg-primary-light -z-0 rounded"></span>
+          </span>
+          في قلب دمشق
+        </h1>
+
+        <p class="mt-5 text-lg text-ink-soft leading-8 max-w-xl">
+          نقدم خدمات ميكانيك سيارات الديزل والبنزين، دوزان الميزان، الصيانة الشاملة، غيار الزيوت، غسيل وتلميع السيارات، والزينة بأسلوب عملي وموثوق.
+        </p>
+
+        <!-- دعوتان -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#services" class="h-13 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-[15px] inline-flex items-center gap-2 shadow-glow active:scale-95 transition">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            تصفّح الخدمات
+          </a>
+          <a href="#location" class="h-13 px-6 py-3.5 rounded-xl bg-ink hover:bg-ink-soft text-white font-bold text-[15px] inline-flex items-center gap-2 active:scale-95 transition">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            موقعنا: سوريا - دمشق
+          </a>
+        </div>
+
+        <!-- ثقة -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px] text-ink-mute font-medium">
+          <span class="flex items-center gap-2"><i data-lucide="cog" class="w-4 h-4 text-primary"></i> ديزل وبنزين</span>
+          <span class="flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-primary"></i> دوزان ميزان دقيق</span>
+          <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-primary"></i> غسيل وتلميع وزينة</span>
+        </div>
+      </div>
+
+      <!-- البصريات -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-[28px] overflow-hidden border border-line shadow-lift bg-ink">
+          <img src="images/garage.jpg" alt="مركز KM TECHNIK للسيارات في سوريا - دمشق" loading="eager"
+               class="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent"></div>
+
+          <div class="absolute bottom-5 right-5 left-5 flex items-end justify-between gap-3">
+            <div class="text-white">
+              <p class="text-xs font-bold text-primary-light">الموقع المعتمد</p>
+              <p class="text-xl font-extrabold">KM TECHNIK — سوريا - دمشق</p>
+            </div>
+            <span class="h-9 px-3.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-primary animate-pulseSoft"></span>
+              المركز جاهز
+            </span>
+          </div>
+        </div>
+
+        <!-- بطاقة عائمة -->
+        <div class="hidden sm:block absolute -bottom-7 -right-6 w-64 bg-white rounded-2xl border border-line shadow-lift p-4 animate-floaty">
+          <div class="flex items-center gap-3">
+            <img src="images/logo.jpg" alt="شعار KM TECHNIK" class="h-11 w-11 rounded-xl object-cover shrink-0 border border-line bg-ink" />
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold truncate">KM TECHNIK</p>
+              <p class="text-xs text-ink-mute">سوريا - دمشق</p>
+            </div>
+          </div>
+          <p class="mt-3 text-xs font-bold text-primary-darker bg-primary-wash px-3 py-2 rounded-lg">
+            ميكانيك · ميزان · صيانة · زيت · غسيل وزينة
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ مؤشرات المركز ══════════════ -->
+<section id="impact" class="py-16 sm:py-20 bg-canvas border-y border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-2xl mb-10 reveal">
+      <span class="text-xs font-extrabold tracking-[.18em] text-primary">نظرة على المركز</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">خدمات متكاملة في مكان واحد</h2>
+      <p class="mt-3 text-ink-soft leading-7">يجمع مركز KM TECHNIK في سوريا - دمشق بين الأعمال الميكانيكية الدقيقة والعناية المظهرية بالسيارة.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+
+      <div class="reveal bg-white rounded-2xl border border-line p-5 sm:p-6 hover:shadow-card hover:-translate-y-1 transition">
+        <span class="h-12 w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="wrench" class="w-6 h-6"></i>
+        </span>
+        <p class="mt-5 text-3xl sm:text-4xl font-extrabold num" data-count="6">0</p>
+        <p class="mt-1.5 font-bold text-[15px]">خدمات رئيسية</p>
+        <p class="mt-1 text-[13px] text-ink-mute">ميكانيك، ميزان، صيانة، زيت، غسيل، زينة</p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-line p-5 sm:p-6 hover:shadow-card hover:-translate-y-1 transition">
+        <span class="h-12 w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="fuel" class="w-6 h-6"></i>
+        </span>
+        <p class="mt-5 text-3xl sm:text-4xl font-extrabold">ديزل وبنزين</p>
+        <p class="mt-1.5 font-bold text-[15px]">تخصص ميكانيكي</p>
+        <p class="mt-1 text-[13px] text-ink-mute">متابعة وفحص المحركات والأعطال</p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-line p-5 sm:p-6 hover:shadow-card hover:-translate-y-1 transition">
+        <span class="h-12 w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="gauge" class="w-6 h-6"></i>
+        </span>
+        <p class="mt-5 text-3xl sm:text-4xl font-extrabold num" data-count="100" data-suffix="٪">0</p>
+        <p class="mt-1.5 font-bold text-[15px]">اهتمام بالثبات</p>
+        <p class="mt-1 text-[13px] text-ink-mute">ضبط دوزان الميزان وتوازن السيارة</p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-line p-5 sm:p-6 hover:shadow-card hover:-translate-y-1 transition">
+        <span class="h-12 w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="map-pin" class="w-6 h-6"></i>
+        </span>
+        <p class="mt-5 text-2xl sm:text-3xl font-extrabold">سوريا - دمشق</p>
+        <p class="mt-1.5 font-bold text-[15px]">الموقع الثابت</p>
+        <p class="mt-1 text-[13px] text-ink-mute">خدمة مباشرة في دمشق</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ خدمات الكراج ══════════════ -->
+<section id="services" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 reveal">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold tracking-[.18em] text-primary">خدمات KM TECHNIK</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">تعرّف على خدمات الكراج</h2>
+        <p class="mt-3 text-ink-soft leading-7">
+          يعرض حالياً <span id="resultCount" class="font-bold text-ink num">٦</span> خدمات متوفرة في <span class="font-bold text-ink">سوريا - دمشق</span>.
+        </p>
+      </div>
+
+      <label class="relative shrink-0">
+        <i data-lucide="arrow-up-down" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-mute pointer-events-none"></i>
+        <select id="sortSelect" aria-label="ترتيب الخدمات"
+                class="h-12 w-full lg:w-56 rounded-xl border border-line bg-canvas pr-10 pl-4 text-sm font-bold appearance-none focus:border-primary transition">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="name">ترتيب أبجدي</option>
+          <option value="category">حسب نوع الخدمة</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- فلاتر -->
+    <div class="flex gap-2.5 overflow-x-auto no-bar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap mb-8 reveal" role="tablist" aria-label="تصنيفات الخدمات">
+      <button data-filter="all" class="filter-pill shrink-0 h-11 px-5 rounded-full text-sm font-bold border-2 border-primary bg-primary text-white transition">
+        الكل <span class="opacity-75 num">٦</span>
+      </button>
+      <button data-filter="mechanical" class="filter-pill shrink-0 h-11 px-5 rounded-full text-sm font-bold border-2 border-line bg-white text-ink-soft hover:border-primary hover:text-primary transition">
+        ميكانيك وصيانة <span class="text-ink-faint num">٣</span>
+      </button>
+      <button data-filter="fluids" class="filter-pill shrink-0 h-11 px-5 rounded-full text-sm font-bold border-2 border-line bg-white text-ink-soft hover:border-primary hover:text-primary transition">
+        غيار زيت <span class="text-ink-faint num">١</span>
+      </button>
+      <button data-filter="care" class="filter-pill shrink-0 h-11 px-5 rounded-full text-sm font-bold border-2 border-line bg-white text-ink-soft hover:border-primary hover:text-primary transition">
+        غسيل وتلميع وزينة <span class="text-ink-faint num">٢</span>
+      </button>
+    </div>
+
+    <!-- شبكة الخدمات -->
+    <div id="serviceGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+      <!-- خدمة ١ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="1" data-cat="mechanical" data-name="ميكانيك سيارات ديزل وبنزين"
+               data-details="تشخيص ومعالجة الأعطال الميكانيكية لمحركات الديزل والبنزين، وفحص الأجزاء المتحركة والمنظومات الميكانيكية الأساسية للسيارة بدقة وعناية في مركز KM TECHNIK بدمشق.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="ميكانيك سيارات ديزل وبنزين في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="wrench" class="w-3.5 h-3.5"></i> ميكانيك
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · ديزل وبنزين</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">ميكانيك سيارات ديزل وبنزين</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            صيانة ومعالجة أعطال محركات الديزل والبنزين وفق معايير عملية واضحة.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- خدمة ٢ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="2" data-cat="mechanical" data-name="دوزان ميزان"
+               data-details="ضبط ومعايرة دوزان الميزان لضمان ثبات السيارة على الطريق، وتقليل التآكل غير المنتظم للإطارات، وتحسين استجابة المقود في سوريا - دمشق.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="دوزان ميزان في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="gauge" class="w-3.5 h-3.5"></i> دوزان ميزان
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · ثبات وتوازن</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">دوزان ميزان</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            ضبط ومعايرة الميزان لتحسين ثبات القيادة وحماية الإطارات.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- خدمة ٣ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="3" data-cat="mechanical" data-name="صيانة سيارات"
+               data-details="أعمال الصيانة الدورية والوقائية للسيارات، وفحص النقاط الأساسية للحفاظ على أداء مستقر وموثوقية عالية أثناء الاستخدام اليومي في دمشق.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="صيانة سيارات في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> صيانة سيارات
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · صيانة دورية</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">صيانة سيارات</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            صيانة دورية شاملة وفحص النقاط الأساسية للحفاظ على جاهزية السيارة.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- خدمة ٤ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="4" data-cat="fluids" data-name="غيار زيت"
+               data-details="خدمة غيار زيت المحرك ومتابعة مستوى الزيوت الأساسية لتقليل الاحتكاك وحماية مكونات المحرك على المدى الطويل داخل مركز KM TECHNIK.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="غيار زيت في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="droplets" class="w-3.5 h-3.5"></i> غيار زيت
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · حماية المحرك</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">غيار زيت</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            تبديل زيت المحرك وفحص المستويات للحفاظ على سلاسة وكفاءة الأداء.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- خدمة ٥ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="5" data-cat="care" data-name="غسيل وتلميع سيارات"
+               data-details="غسيل خارجي وداخلي متقن وتلميع يبرز رونق الطلاء والتفاصيل الخارجية والداخلية للسيارة بعناية عالية في مركز KM TECHNIK.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="غسيل وتلميع سيارات في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> غسيل وتلميع
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · نظافة ولمعان</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">غسيل وتلميع سيارات</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            تنظيف شامل وتلميع للهيكل والتفاصيل لإعادة المظهر الأنيق للسيارة.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- خدمة ٦ -->
+      <article class="service-card group bg-white rounded-2xl border border-line overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+               data-order="6" data-cat="care" data-name="زينة سيارات"
+               data-details="توفير وتركيب إكسسوارات ولمسات الزينة الداخلية والخارجية للسيارات بما يمنح سيارتك مظهراً مرتباً ومميزاً في سوريا - دمشق.">
+        <div class="relative h-44 overflow-hidden bg-ink">
+          <img src="images/garage.jpg" alt="زينة سيارات في KM TECHNIK" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+          <span class="absolute top-3 right-3 h-7 px-3 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="car" class="w-3.5 h-3.5"></i> زينة سيارات
+          </span>
+          <span class="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 text-ink text-xs font-extrabold inline-flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i> سوريا - دمشق
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-full bg-primary-wash text-primary-darker text-[10px] font-extrabold grid place-items-center shrink-0">KM</span>
+            <span class="text-[13px] text-ink-mute font-medium truncate">KM TECHNIK · لمسات وتجهيز</span>
+          </div>
+
+          <h3 class="mt-2.5 text-[18px] font-extrabold leading-snug">زينة سيارات</h3>
+          <p class="mt-1.5 text-[13px] text-ink-mute leading-6">
+            إكسسوارات ولمسات زينة تضيف طابعاً عملياً وجمالياً للسيارة.
+          </p>
+
+          <div class="mt-auto pt-5">
+            <button type="button" class="more-info w-full h-11 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>عرض المزيد من المعلومات</span>
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- لا نتائج -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <span class="h-16 w-16 rounded-2xl bg-canvas text-ink-faint grid place-items-center mx-auto">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </span>
+      <p class="mt-4 text-lg font-extrabold">لا توجد خدمات في هذا التصنيف الآن</p>
+      <p class="mt-1 text-ink-mute text-sm">جرّب اختيار تصنيف آخر.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ آلية العمل ══════════════ -->
+<section id="how" class="py-16 sm:py-20 bg-canvas border-y border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-xs font-extrabold tracking-[.18em] text-primary">خطوات واضحة</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">كيف نخدم سيارتك</h2>
+      <p class="mt-3 text-ink-soft leading-7">خطوات منظمة ومباشرة في مركز KM TECHNIK داخل سوريا - دمشق.</p>
+    </div>
+
+    <!-- تبويبات -->
+    <div class="mt-8 flex justify-center reveal">
+      <div class="inline-flex p-1.5 rounded-2xl bg-white border border-line" role="tablist">
+        <button data-tab="mech" class="tab-btn h-11 px-6 rounded-xl text-sm font-bold bg-primary text-white transition">الميكانيك والصيانة</button>
+        <button data-tab="wash" class="tab-btn h-11 px-6 rounded-xl text-sm font-bold text-ink-soft hover:text-primary transition">الغسيل والتلميع والزينة</button>
+      </div>
+    </div>
+
+    <!-- مسار الميكانيك -->
+    <div id="tab-mech" class="tab-panel mt-10 grid md:grid-cols-3 gap-5 sm:gap-6">
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">١</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="search" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">الفحص والمعاينة</h3>
+        <p class="mt-2 text-ink-soft leading-7">نحدد احتياج السيارة بدقة سواء كانت محرك ديزل أو بنزين أو تحتاج لضبط دوزان الميزان.</p>
+      </div>
+
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">٢</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="wrench" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">الصيانة وغيار الزيت</h3>
+        <p class="mt-2 text-ink-soft leading-7">ننفذ أعمال الميكانيك والصيانة وتبديل الزيت وفق خطوات واضحة ومرتبة.</p>
+      </div>
+
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">٣</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">جاهزية التسليم</h3>
+        <p class="mt-2 text-ink-soft leading-7">تُسلّم السيارة بعد التحقق من إنجاز العمل المطلوب لتكون جاهزة للطريق في دمشق.</p>
+      </div>
+    </div>
+
+    <!-- مسار الغسيل والزينة -->
+    <div id="tab-wash" class="tab-panel hidden mt-10 grid md:grid-cols-3 gap-5 sm:gap-6">
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">١</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="droplets" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">الغسيل والتنظيف</h3>
+        <p class="mt-2 text-ink-soft leading-7">إزالة الأتربة والشوائب وتنظيف السيارة بعناية لتحضيرها للتلميع أو الزينة.</p>
+      </div>
+
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">٢</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="sparkles" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">التلميع واللمسات</h3>
+        <p class="mt-2 text-ink-soft leading-7">إبراز لمعان الطلاء وتنسيق تفاصيل السيارة وإكسسوارات الزينة المطلوبة.</p>
+      </div>
+
+      <div class="relative bg-white rounded-2xl border border-line p-7 hover:shadow-card transition">
+        <span class="absolute top-6 left-6 text-5xl font-extrabold text-primary-light num leading-none">٣</span>
+        <span class="h-14 w-14 rounded-2xl bg-primary-wash text-primary grid place-items-center">
+          <i data-lucide="car" class="w-7 h-7"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-extrabold">مظهر متجدد</h3>
+        <p class="mt-2 text-ink-soft leading-7">استلم سيارتك بمظهر نظيف ومرتب يليق بمركز KM TECHNIK.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ الموقع والتواصل ══════════════ -->
+<section id="location" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+
+      <div class="lg:col-span-7 reveal rounded-3xl bg-ink text-white p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between">
+        <div class="absolute -top-16 -left-16 h-56 w-56 rounded-full bg-primary/25 blur-2xl"></div>
+        <div class="relative">
+          <span class="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white/10 text-primary-light text-xs font-bold">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            سوريا - دمشق
+          </span>
+          <h3 class="mt-5 text-2xl sm:text-3xl font-extrabold leading-snug">مركز KM TECHNIK للسيارات</h3>
+          <p class="mt-3 text-white/75 leading-7 max-w-xl">
+            نرحب بكم في مركز KM TECHNIK في <strong class="text-white">سوريا - دمشق</strong> لجميع خدمات ميكانيك سيارات الديزل والبنزين، دوزان الميزان، الصيانة، غيار الزيت، الغسيل والتلميع، والزينة.
+          </p>
+
+          <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-[14px]">
+            <li class="flex items-center gap-2.5 bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary shrink-0"></i>
+              <span>ميكانيك سيارات ديزل وبنزين</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary shrink-0"></i>
+              <span>دوزان ميزان</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary shrink-0"></i>
+              <span>صيانة سيارات وغيار زيت</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary shrink-0"></i>
+              <span>غسيل وتلميع وزينة سيارات</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 reveal rounded-3xl bg-primary-wash border border-primary-light p-8 sm:p-10 flex flex-col justify-between">
+        <div>
+          <img src="images/logo.jpg" alt="شعار KM TECHNIK" class="h-16 w-16 rounded-2xl object-cover border border-primary-light bg-ink" />
+          <h3 class="mt-5 text-2xl font-extrabold text-ink">العنوان الثابت</h3>
+          <p class="mt-2 text-lg font-extrabold text-primary-darker">سوريا - دمشق</p>
+          <p class="mt-3 text-sm text-ink-soft leading-7">
+            يمكنك الاطلاع على تفاصيل كل خدمة عبر الضغط على زر «عرض المزيد من المعلومات» في بطاقة الخدمة أعلاه.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <a href="#services" class="w-full h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold inline-flex items-center justify-center gap-2 transition">
+            <span>العودة إلى الخدمات</span>
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ التذييل ══════════════ -->
+<footer class="bg-ink text-white/75">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="lg:col-span-2">
+        <a href="#" class="flex items-center gap-3">
+          <img src="images/logo.jpg" alt="شعار KM TECHNIK" class="h-11 w-11 rounded-xl object-cover border border-white/15 bg-ink" />
+          <span class="text-[19px] font-extrabold text-white">KM TECHNIK</span>
+        </a>
+        <p class="mt-4 leading-7 max-w-md text-sm">
+          مركز متكامل لخدمات ميكانيك سيارات الديزل والبنزين، دوزان الميزان، صيانة السيارات، غيار الزيت، الغسيل والتلميع، والزينة في سوريا - دمشق.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm font-extrabold text-white">أقسام الموقع</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="#services" class="hover:text-primary transition">الخدمات</a></li>
+          <li><a href="#how" class="hover:text-primary transition">آلية العمل</a></li>
+          <li><a href="#impact" class="hover:text-primary transition">نظرة على المركز</a></li>
+          <li><a href="#location" class="hover:text-primary transition">الموقع والتواصل</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-sm font-extrabold text-white">الموقع</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-center gap-2 text-white font-bold">
+            <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+            <span>سوريا - دمشق</span>
+          </li>
+          <li>ميكانيك ديزل وبنزين</li>
+          <li>دوزان ميزان · صيانة · غيار زيت</li>
+          <li>غسيل وتلميع · زينة سيارات</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>© <span class="num">٢٠٢٦</span> KM TECHNIK — سوريا - دمشق. جميع الحقوق محفوظة.</p>
+      <p class="text-white/60">سوريا - دمشق</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ نافذة عرض المزيد من المعلومات ══════════════ -->
+<div id="infoModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/70 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="bg-white rounded-3xl border border-line shadow-lift max-w-lg w-full p-6 sm:p-8 relative animate-rise">
+    <button id="closeModal" aria-label="إغلاق النافذة" class="h-10 w-10 rounded-xl border border-line text-ink-soft hover:bg-canvas grid place-items-center absolute top-5 left-5 transition">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <span class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-primary-wash text-primary-darker text-xs font-extrabold">
+      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i>
+      سوريا - دمشق
+    </span>
+
+    <h3 id="modalTitle" class="mt-4 text-2xl font-extrabold text-ink"></h3>
+    <p id="modalSubtitle" class="mt-1 text-sm font-bold text-primary"></p>
+    <p id="modalDetails" class="mt-4 text-ink-soft leading-7 text-[15px]"></p>
+
+    <div class="mt-6 pt-5 border-t border-line flex justify-end">
+      <button id="modalOkBtn" type="button" class="h-11 px-6 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold transition">
+        إغلاق
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  const toAr = s => String(s).replace(/\d/g, d => AR[d]);
+
+  const drawIcons = () => window.lucide && lucide.createIcons();
+  drawIcons();
+
+  /* قائمة الموبايل */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
+    drawIcons();
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+    drawIcons();
+  }));
+
+  /* ظل شريط التنقّل */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('shadow-card', window.scrollY > 8);
+  }, { passive: true });
+
+  /* ظهور تدريجي */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* عدّادات الأرقام */
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      countObserver.unobserve(el);
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1200, t0 = performance.now();
+      const tick = now => {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = toAr(Math.round(target * eased)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  /* الفلاتر والترتيب */
+  const cards = [...document.querySelectorAll('.service-card')];
+  const grid = document.getElementById('serviceGrid');
+  const empty = document.getElementById('emptyState');
+  const resultCount = document.getElementById('resultCount');
+  let activeFilter = 'all';
+
+  const applyFilter = () => {
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = activeFilter === 'all' || c.dataset.cat === activeFilter;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    resultCount.textContent = toAr(shown);
+    empty.classList.toggle('hidden', shown > 0);
+    grid.classList.toggle('hidden', shown === 0);
+  };
+
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.remove('bg-primary', 'text-white', 'border-primary');
+        b.classList.add('bg-white', 'text-ink-soft', 'border-line');
+        const n = b.querySelector('span');
+        if (n) { n.classList.remove('opacity-75'); n.classList.add('text-ink-faint'); }
+      });
+      btn.classList.remove('bg-white', 'text-ink-soft', 'border-line');
+      btn.classList.add('bg-primary', 'text-white', 'border-primary');
+      const n = btn.querySelector('span');
+      if (n) { n.classList.remove('text-ink-faint'); n.classList.add('opacity-75'); }
+      activeFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    const v = e.target.value;
+    const sorted = [...cards].sort((a, b) => {
+      if (v === 'name') return a.dataset.name.localeCompare(b.dataset.name, 'ar');
+      if (v === 'category') return a.dataset.cat.localeCompare(b.dataset.cat);
+      return (+a.dataset.order) - (+b.dataset.order);
+    });
+    sorted.forEach(c => grid.appendChild(c));
+  });
+
+  /* نافذة عرض المزيد من المعلومات */
+  const modal = document.getElementById('infoModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSubtitle = document.getElementById('modalSubtitle');
+  const modalDetails = document.getElementById('modalDetails');
+
+  const openModal = (card) => {
+    modalTitle.textContent = card.dataset.name;
+    modalSubtitle.textContent = 'KM TECHNIK — سوريا - دمشق';
+    modalDetails.textContent = card.dataset.details;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    drawIcons();
+  };
+
+  const closeModal = () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  };
+
+  document.querySelectorAll('.more-info').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.service-card');
+      if (card) openModal(card);
+    });
+  });
+
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  /* تبويبات آلية العمل */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-white');
+        b.classList.add('text-ink-soft');
+      });
+      btn.classList.add('bg-primary', 'text-white');
+      btn.classList.remove('text-ink-soft');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
