@@ -1,12 +1,13 @@
 import Image from "next/image";
-import { Cog, Gauge, MapPin, Sparkles, Wrench } from "lucide-react";
+import { CarFront, Cog, Hammer, MapPin, Package, Wrench } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/lib/site";
 
 const highlights = [
   { icon: Cog, label: "ديزل وبنزين" },
-  { icon: Gauge, label: "دوزان ميزان دقيق" },
-  { icon: Sparkles, label: "غسيل وتلميع وزينة" },
+  { icon: Hammer, label: "سمكرة وبويا ودهان" },
+  { icon: Package, label: "قطع غيار" },
+  { icon: CarFront, label: "جميع أنواع السيارات" },
 ];
 
 export function Hero() {
@@ -34,8 +35,9 @@ export function Hero() {
             </h1>
 
             <p className="mt-5 text-lg text-ink-soft leading-8 max-w-xl">
-              نقدم خدمات ميكانيك سيارات الديزل والبنزين، دوزان الميزان، الصيانة الشاملة، غيار الزيوت، غسيل وتلميع
-              السيارات، والزينة بأسلوب عملي وموثوق.
+              نقدم خدمات ميكانيك سيارات الديزل والبنزين، السمكرة والبويا والدهان، قطع الغيار، دوزان الميزان،
+              الصيانة الشاملة، غيار الزيوت، والغسيل والتلميع والزينة — لجميع أنواع السيارات الألمانية واليابانية
+              والأمريكية والكورية والصينية والبريطانية وغيرها.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -101,7 +103,7 @@ export function Hero() {
                 </div>
               </div>
               <p className="mt-3 text-xs font-bold text-primary-darker bg-primary-wash px-3 py-2 rounded-lg">
-                ميكانيك · ميزان · صيانة · زيت · غسيل وزينة
+                ميكانيك · سمكرة ودهان · قطع غيار
               </p>
             </div>
           </div>

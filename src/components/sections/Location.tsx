@@ -5,8 +5,10 @@ import { site } from "@/lib/site";
 
 const offered = [
   "ميكانيك سيارات ديزل وبنزين",
-  "دوزان ميزان",
-  "صيانة سيارات وغيار زيت",
+  "سمكرة وبويا ودهان",
+  "قطع غيار لجميع الأنواع",
+  "دوزان ميزان وصيانة",
+  "غيار زيت",
   "غسيل وتلميع وزينة سيارات",
 ];
 
@@ -25,7 +27,8 @@ export function Location() {
               <h3 className="mt-5 text-2xl sm:text-3xl font-extrabold leading-snug">مركز {site.name} للسيارات</h3>
               <p className="mt-3 text-white/75 leading-7 max-w-xl">
                 نرحب بكم في مركز {site.name} في <strong className="text-white">{site.location}</strong> لجميع خدمات
-                ميكانيك سيارات الديزل والبنزين، دوزان الميزان، الصيانة، غيار الزيت، الغسيل والتلميع، والزينة.
+                ميكانيك سيارات الديزل والبنزين، السمكرة والدهان، قطع الغيار، دوزان الميزان، الصيانة، غيار الزيت، والغسيل
+                والتلميع والزينة — لجميع أنواع السيارات.
               </p>
 
               <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-[14px]">

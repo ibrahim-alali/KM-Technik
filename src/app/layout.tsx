@@ -13,6 +13,12 @@ export const metadata: Metadata = {
   applicationName: site.name,
   keywords: [
     "ميكانيك سيارات دمشق",
+    "سمكرة سيارات دمشق",
+    "بويا ودهان سيارات",
+    "قطع غيار سيارات دمشق",
+    "صيانة سيارات ألمانية",
+    "صيانة سيارات يابانية",
+    "صيانة سيارات كورية وصينية",
     "دوزان ميزان",
     "صيانة سيارات",
     "غيار زيت",
@@ -27,7 +33,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [{ url: site.images.garage, width: 960, height: 1280, alt: `مركز ${site.name} في ${site.location}` }],
+    images: [{ url: site.images.garage, width: 1280, height: 960, alt: `مركز ${site.name} في ${site.location}` }],
   },
   twitter: {
     card: "summary_large_image",

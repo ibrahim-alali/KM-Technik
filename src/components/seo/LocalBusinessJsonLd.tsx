@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { carOrigins } from "@/lib/car-origins";
 import { services } from "@/lib/services";
 
 /** بيانات منظمة تساعد Google على فهم أن الموقع لمركز صيانة سيارات في دمشق */
@@ -17,6 +18,7 @@ export function LocalBusinessJsonLd() {
       addressCountry: site.countryCode,
     },
     areaServed: "دمشق",
+    knowsAbout: carOrigins.filter((o) => o.id !== "other").flatMap((o) => o.brands),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "خدمات KM TECHNIK",

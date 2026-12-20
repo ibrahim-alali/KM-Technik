@@ -38,7 +38,7 @@ export function Header() {
           </a>
 
           {/* الموقع الثابت */}
-          <div className="hidden lg:flex items-center mr-2">
+          <div className="hidden xl:flex items-center mr-2">
             <LocationChip />
           </div>
 
@@ -58,7 +58,7 @@ export function Header() {
           {/* زر أساسي */}
           <a
             href="#services"
-            className="hidden md:inline-flex h-11 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[15px] font-bold items-center gap-2 shadow-glow active:scale-95 transition shrink-0"
+            className="hidden lg:inline-flex h-11 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[15px] font-bold items-center gap-2 shadow-glow active:scale-95 transition shrink-0"
           >
             <Wrench className="w-4 h-4" aria-hidden />
             استعرض الخدمات

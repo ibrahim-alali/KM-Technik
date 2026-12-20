@@ -1,7 +1,8 @@
-import { Fuel, Gauge, MapPin, Wrench, type LucideIcon } from "lucide-react";
+import { CarFront, Fuel, MapPin, Wrench, type LucideIcon } from "lucide-react";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { carOrigins } from "@/lib/car-origins";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -19,14 +20,15 @@ const stats: Stat[] = [
     icon: Wrench,
     value: { count: services.length },
     label: "خدمات رئيسية",
-    note: "ميكانيك، ميزان، صيانة، زيت، غسيل، زينة",
+    note: "ميكانيك، سمكرة ودهان، قطع غيار، زيت، غسيل",
   },
   { icon: Fuel, value: "ديزل وبنزين", label: "تخصص ميكانيكي", note: "متابعة وفحص المحركات والأعطال" },
   {
-    icon: Gauge,
-    value: { count: 100, suffix: "٪" },
-    label: "اهتمام بالثبات",
-    note: "ضبط دوزان الميزان وتوازن السيارة",
+    icon: CarFront,
+    // بلدان المنشأ المذكورة (بدون بطاقة «وغيرها») مع علامة +
+    value: { count: carOrigins.filter((o) => o.id !== "other").length, suffix: "+" },
+    label: "منشأ سيارات نخدمه",
+    note: "ألماني، ياباني، أمريكي، كوري، صيني، بريطاني",
   },
   { icon: MapPin, value: site.location, label: "الموقع الثابت", note: "خدمة مباشرة في دمشق", small: true },
 ];
@@ -37,7 +39,7 @@ export function Stats() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10">
           <SectionHeading eyebrow="نظرة على المركز" title="خدمات متكاملة في مكان واحد">
-            يجمع مركز {site.name} في {site.location} بين الأعمال الميكانيكية الدقيقة والعناية المظهرية بالسيارة.
+            يجمع مركز {site.name} في {site.location} بين الميكانيك والسمكرة والدهان وقطع الغيار والعناية المظهرية، لجميع أنواع السيارات.
           </SectionHeading>
         </Reveal>
 

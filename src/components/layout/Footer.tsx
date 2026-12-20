@@ -1,10 +1,12 @@
 import { MapPin } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { carOriginsSummary } from "@/lib/car-origins";
 import { site } from "@/lib/site";
 import { toArabicDigits } from "@/lib/utils";
 
 const footerLinks = [
   { href: "#services", label: "الخدمات" },
+  { href: "#makes", label: "أنواع السيارات" },
   { href: "#how", label: "آلية العمل" },
   { href: "#impact", label: "نظرة على المركز" },
   { href: "#location", label: "الموقع والتواصل" },
@@ -21,8 +23,8 @@ export function Footer() {
               <span className="text-[19px] font-extrabold text-white">{site.name}</span>
             </a>
             <p className="mt-4 leading-7 max-w-md text-sm">
-              مركز متكامل لخدمات ميكانيك سيارات الديزل والبنزين، دوزان الميزان، صيانة السيارات، غيار الزيت،
-              الغسيل والتلميع، والزينة في {site.location}.
+              مركز متكامل لخدمات ميكانيك سيارات الديزل والبنزين، السمكرة والدهان، قطع الغيار، دوزان الميزان،
+              الصيانة، غيار الزيت، والغسيل والتلميع والزينة في {site.location} — لجميع أنواع السيارات.
             </p>
           </div>
 
@@ -47,8 +49,10 @@ export function Footer() {
                 <span>{site.location}</span>
               </li>
               <li>ميكانيك ديزل وبنزين</li>
+              <li>سمكرة وبويا ودهان · قطع غيار</li>
               <li>دوزان ميزان · صيانة · غيار زيت</li>
               <li>غسيل وتلميع · زينة سيارات</li>
+              <li className="text-white/60">{carOriginsSummary}</li>
             </ul>
           </div>
         </div>
