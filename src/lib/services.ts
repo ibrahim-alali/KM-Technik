@@ -3,6 +3,11 @@ import {
   CheckCircle2,
   Droplets,
   Gauge,
+  Hammer,
+  Package,
+  PaintBucket,
+  Palette,
+  ScanSearch,
   Search,
   ShieldCheck,
   Sparkles,
@@ -13,12 +18,23 @@ import {
 /* ═════════ التصنيفات ═════════ */
 export const categories = [
   { id: "mechanical", label: "ميكانيك وصيانة" },
+  { id: "body", label: "سمكرة ودهان" },
+  { id: "parts", label: "قطع غيار" },
   { id: "fluids", label: "غيار زيت" },
   { id: "care", label: "غسيل وتلميع وزينة" },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
 export type CategoryFilter = CategoryId | "all";
+
+/** لون مميز لكل تصنيف — يظهر في رأس بطاقة الخدمة وشارتها */
+export const categoryAccent: Record<CategoryId, { from: string; to: string; solid: string }> = {
+  mechanical: { from: "#10b981", to: "#064e3b", solid: "#059669" },
+  body: { from: "#f59e0b", to: "#7c2d12", solid: "#d97706" },
+  parts: { from: "#38bdf8", to: "#0c4a6e", solid: "#0284c7" },
+  fluids: { from: "#facc15", to: "#713f12", solid: "#ca8a04" },
+  care: { from: "#a78bfa", to: "#4c1d95", solid: "#7c3aed" },
+};
 
 /* ═════════ الخدمات ═════════ */
 export type Service = {
@@ -28,6 +44,8 @@ export type Service = {
   name: string;
   badge: string;
   icon: LucideIcon;
+  /** صورة خاصة بالخدمة (اختياري) — ضعها في public/images/services/ واكتب مسارها هنا */
+  image?: string;
   tagline: string;
   summary: string;
   details: string;
@@ -71,8 +89,44 @@ export const services: Service[] = [
       "أعمال الصيانة الدورية والوقائية للسيارات، وفحص النقاط الأساسية للحفاظ على أداء مستقر وموثوقية عالية أثناء الاستخدام اليومي في دمشق.",
   },
   {
-    id: "oil-change",
+    id: "bodywork",
     order: 4,
+    category: "body",
+    name: "سمكرة سيارات",
+    badge: "سمكرة",
+    icon: Hammer,
+    tagline: "إصلاح الهيكل",
+    summary: "إصلاح الصدمات والانبعاجات وتقويم أجزاء الهيكل وإعادتها لشكلها الأصلي.",
+    details:
+      "معالجة آثار الحوادث والصدمات والانبعاجات، وتقويم وتجهيز أجزاء هيكل السيارة الخارجية بدقة لتعود إلى شكلها الأصلي قبل مرحلة الدهان في مركز KM TECHNIK بدمشق.",
+  },
+  {
+    id: "paint",
+    order: 5,
+    category: "body",
+    name: "بويا ودهان سيارات",
+    badge: "بويا ودهان",
+    icon: PaintBucket,
+    tagline: "مطابقة اللون",
+    summary: "دهان كامل أو جزئي للسيارة مع مطابقة دقيقة للون الأصلي ولمسة نهائية لامعة.",
+    details:
+      "تجهيز السطح ودهان السيارة كاملة أو أجزاء منها بالبويا، مع مطابقة اللون الأصلي بعناية والحصول على تشطيب نهائي متجانس ولامع في سوريا - دمشق.",
+  },
+  {
+    id: "spare-parts",
+    order: 6,
+    category: "parts",
+    name: "قطع غيار سيارات",
+    badge: "قطع غيار",
+    icon: Package,
+    tagline: "لكل الأنواع",
+    summary: "توفير قطع الغيار المناسبة لسيارتك وتركيبها ضمن أعمال الصيانة والإصلاح.",
+    details:
+      "تأمين قطع الغيار المناسبة لمختلف أنواع السيارات الألمانية واليابانية والأمريكية والكورية والصينية والبريطانية وغيرها، وتركيبها مباشرة ضمن أعمال الصيانة في مركز KM TECHNIK.",
+  },
+  {
+    id: "oil-change",
+    order: 7,
     category: "fluids",
     name: "غيار زيت",
     badge: "غيار زيت",
@@ -84,7 +138,7 @@ export const services: Service[] = [
   },
   {
     id: "wash-polish",
-    order: 5,
+    order: 8,
     category: "care",
     name: "غسيل وتلميع سيارات",
     badge: "غسيل وتلميع",
@@ -96,7 +150,7 @@ export const services: Service[] = [
   },
   {
     id: "car-accessories",
-    order: 6,
+    order: 9,
     category: "care",
     name: "زينة سيارات",
     badge: "زينة سيارات",
@@ -124,12 +178,33 @@ export const workflows: Array<{ id: string; label: string; steps: Step[] }> = [
       {
         icon: Wrench,
         title: "الصيانة وغيار الزيت",
-        text: "ننفذ أعمال الميكانيك والصيانة وتبديل الزيت وفق خطوات واضحة ومرتبة.",
+        text: "ننفذ أعمال الميكانيك والصيانة وتبديل الزيت، ونركّب قطع الغيار المناسبة وفق خطوات واضحة ومرتبة.",
       },
       {
         icon: CheckCircle2,
         title: "جاهزية التسليم",
         text: "تُسلّم السيارة بعد التحقق من إنجاز العمل المطلوب لتكون جاهزة للطريق في دمشق.",
+      },
+    ],
+  },
+  {
+    id: "body",
+    label: "السمكرة والدهان",
+    steps: [
+      {
+        icon: ScanSearch,
+        title: "تقييم الضرر",
+        text: "نعاين الصدمات والانبعاجات وحالة الطلاء لنحدد الأجزاء التي تحتاج إلى سمكرة أو دهان.",
+      },
+      {
+        icon: Hammer,
+        title: "السمكرة والتجهيز",
+        text: "نقوّم الهيكل ونعالج الانبعاجات ونجهّز السطح ليكون جاهزاً لاستقبال البويا.",
+      },
+      {
+        icon: Palette,
+        title: "الدهان والتشطيب",
+        text: "دهان بلون مطابق للأصل وتشطيب نهائي لامع يعيد لسيارتك مظهرها الجديد.",
       },
     ],
   },
