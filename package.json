@@ -1,7 +1,11 @@
 {
   "name": "km-technik",
   "version": "1.0.0",
+  "description": "موقع مركز KM TECHNIK لصيانة السيارات في دمشق",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

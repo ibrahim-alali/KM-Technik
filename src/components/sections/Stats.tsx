@@ -1,70 +1,47 @@
-import { CarFront, Fuel, MapPin, Wrench, type LucideIcon } from "lucide-react";
-import { CountUp } from "@/components/ui/CountUp";
+import { CarFront, Clock, Fuel, Layers, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { carOrigins } from "@/lib/car-origins";
-import { services } from "@/lib/services";
-import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/ui";
+import { carOriginsSummary } from "@/lib/car-origins";
+import { hours } from "@/lib/hours";
 
-type Stat = {
-  icon: LucideIcon;
-  label: string;
-  note: string;
-  value: string | { count: number; suffix?: string };
-  small?: boolean;
-};
+type Feature = { icon: LucideIcon; title: string; text: string };
 
-const stats: Stat[] = [
-  {
-    icon: Wrench,
-    value: { count: services.length },
-    label: "خدمات رئيسية",
-    note: "ميكانيك، سمكرة ودهان، قطع غيار، زيت، غسيل",
-  },
-  { icon: Fuel, value: "ديزل وبنزين", label: "تخصص ميكانيكي", note: "متابعة وفحص المحركات والأعطال" },
-  {
-    icon: CarFront,
-    // بلدان المنشأ المذكورة (بدون بطاقة «وغيرها») مع علامة +
-    value: { count: carOrigins.filter((o) => o.id !== "other").length, suffix: "+" },
-    label: "منشأ سيارات نخدمه",
-    note: "ألماني، ياباني، أمريكي، كوري، صيني، بريطاني",
-  },
-  { icon: MapPin, value: site.location, label: "الموقع الثابت", note: "خدمة مباشرة في دمشق", small: true },
-];
+/** قسم «لماذا نحن» — مميزات المركز */
+export function WhyUs({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).why;
+  const features: Feature[] = [
+    { icon: CarFront, title: t.makes, text: carOriginsSummary[locale] },
+    { icon: Layers, title: t.oneRoof, text: t.oneRoofText },
+    { icon: Fuel, title: t.fuel, text: t.fuelText },
+    {
+      icon: Clock,
+      title: t.days,
+      text: `${hours.daysLabel[locale]}${locale === "ar" ? "، " : ", "}${hours.timeLabel[locale]}`,
+    },
+  ];
 
-export function Stats() {
   return (
-    <section id="impact" className="py-16 sm:py-20 bg-canvas border-y border-line">
+    <section id="why" className="py-14 sm:py-20 bg-canvas border-y border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10">
-          <SectionHeading eyebrow="نظرة على المركز" title="خدمات متكاملة في مكان واحد">
-            يجمع مركز {site.name} في {site.location} بين الميكانيك والسمكرة والدهان وقطع الغيار والعناية المظهرية، لجميع أنواع السيارات.
+          <SectionHeading eyebrow={t.eyebrow} title={t.title}>
+            {t.text}
           </SectionHeading>
         </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {stats.map(({ icon: Icon, value, label, note, small }) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {features.map(({ icon: Icon, title, text }) => (
             <Reveal
-              key={label}
-              className="bg-white rounded-2xl border border-line p-5 sm:p-6 hover:shadow-card hover:-translate-y-1 transition"
+              key={title}
+              className="h-full bg-white rounded-2xl border border-line p-4 sm:p-6 hover:shadow-card hover:-translate-y-1 transition"
             >
-              <span className="h-12 w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
+              <span className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-primary-wash text-primary grid place-items-center">
                 <Icon className="w-6 h-6" aria-hidden />
               </span>
-              {typeof value === "string" ? (
-                <p className={cn("mt-5 font-extrabold", small ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>
-                  {value}
-                </p>
-              ) : (
-                <CountUp
-                  to={value.count}
-                  suffix={value.suffix}
-                  className="mt-5 text-3xl sm:text-4xl font-extrabold num"
-                />
-              )}
-              <p className="mt-1.5 font-bold text-[15px]">{label}</p>
-              <p className="mt-1 text-[13px] text-ink-mute">{note}</p>
+              <h3 className="mt-4 sm:mt-5 text-base sm:text-xl font-extrabold leading-snug">{title}</h3>
+              <p className="mt-1.5 text-[12px] sm:text-[13px] text-ink-mute leading-6">{text}</p>
             </Reveal>
           ))}
         </div>

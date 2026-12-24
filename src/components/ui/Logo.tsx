@@ -8,7 +8,7 @@ export function Logo({ size = 44, className }: LogoProps) {
   return (
     <Image
       src={site.images.logo}
-      alt={`شعار ${site.name}`}
+      alt={site.name}
       width={size}
       height={size}
       className={cn("rounded-xl object-cover border bg-ink shrink-0", className)}
